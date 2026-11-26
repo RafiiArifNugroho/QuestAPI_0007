@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Data Siswa</string>
+    <string name="entry_siswa">Tambah Siswa</string>
+    <string name="back">Kembali</string>
+    <string name="nama">Nama Siswa*</string>
+    <string name="alamat">Alamat Siswa*</string>
+    <string name="telepon">Telpon Siswa*</string>
+    <string name="submit">Submit</string>
+    <string name="tambah_siswa">Tambah Siswa</string>
+    <string name="loading">Memuat…</string>
+    <string name="error">Gagal memuat data</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="required_field">required_field</string>
+</resources>
