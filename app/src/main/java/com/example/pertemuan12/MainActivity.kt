@@ -39,4 +39,4 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-private const val IZIN_LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
+private const val IZIN_LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"// Main activity entry point
