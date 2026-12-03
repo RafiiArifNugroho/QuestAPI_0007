@@ -33,3 +33,4 @@ class DefaultContainerApp : ContainerApp {
         JaringanRepositoryDataSiswa(retrofitService)
     }
 }
+// Logging interceptor config
