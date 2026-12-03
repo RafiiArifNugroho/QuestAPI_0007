@@ -1,0 +1,64 @@
+package com.example.pertemuan12.uicontroller.viewmodel
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.pertemuan12.repositori.RepositoryDataSiswa
+import com.example.pertemuan12.uicontroller.route.DestinasiEdit
+import kotlinx.coroutines.launch
+import retrofit2.Response
+
+class EditViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+    var uiStateSiswa by mutableStateOf(UIStateSiswa())
+        private set
+
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiEdit.itemIdArg])
+
+    init {
+        viewModelScope.launch {
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUIStateSiswa(true)
+            } catch (e: Exception) {
+                println("Error EditViewModel init: ${e.message}")
+            }
+        }
+    }
+
+    fun updateUiState(detailSiswa: DetailSiswa) {
+        uiStateSiswa = UIStateSiswa(
+            detailSiswa = detailSiswa,
+            isEntryValid = validasiInput(detailSiswa)
+        )
+    }
+
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+        return with(uiState) {
+            nama.isNotBlank() && alamat.isNotBlank() && telepon.isNotBlank()
+        }
+    }
+
+    suspend fun editSatuSiswa() {
+        if (validasiInput(uiStateSiswa.detailSiswa)) {
+            try {
+                val call: Response<Void> = repositoryDataSiswa.updateDataSiswa(
+                    idSiswa,
+                    uiStateSiswa.detailSiswa.toDataSiswa()
+                )
+                if (call.isSuccessful) {
+                    println("Update Sukses : ${call.message()}")
+                } else {
+                    println("Update Error : ${call.errorBody()}")
+                }
+            } catch (e: Exception) {
+                println("Error editSatuSiswa: ${e.message}")
+            }
+        }
+    }
+}
