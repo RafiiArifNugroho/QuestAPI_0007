@@ -25,3 +25,4 @@ interface ServiceApiSiswa {
     @DELETE("deleteTM.php")
     suspend fun hapusSatuSiswa(@Query("id") id: Int): Response<Void>
 }
+// Retrofit endpoint definitions
