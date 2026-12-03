@@ -30,3 +30,4 @@ class JaringanRepositoryDataSiswa(
     override suspend fun getSatuSiswa(id: Int): DataSiswa =
         serviceApiSiswa.getSatuSiswa(id)
 }
+// Repository network calls
