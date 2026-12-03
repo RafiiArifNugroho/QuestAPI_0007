@@ -48,3 +48,4 @@ class HomeViewModel(
         }
     }
 }
+// Error handling try-catch block
