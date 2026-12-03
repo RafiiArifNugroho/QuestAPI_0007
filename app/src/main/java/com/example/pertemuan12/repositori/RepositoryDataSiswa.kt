@@ -2,42 +2,14 @@ package com.example.pertemuan12.repositori
 
 import com.example.pertemuan12.apiservice.ServiceApiSiswa
 import com.example.pertemuan12.modeldata.DataSiswa
-import kotlinx.serialization.json.Json
-import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Response
-import retrofit2.Retrofit
-import retrofit2.converter.kotlinx.serialization.asConverterFactory
-
-interface ContainerApp {
-    val repositoryDataSiswa: RepositoryDataSiswa
-}
-
-class DefaultContainerApp : ContainerApp {
-    private val baseUrl = "http://10.0.2.2/umyTI/"
-
-    private val retrofit: Retrofit = Retrofit.Builder()
-        .baseUrl(baseUrl)
-        .addConverterFactory(
-            Json {
-                ignoreUnknownKeys = true
-                prettyPrint = true
-                isLenient = true
-            }.asConverterFactory("application/json".toMediaType())
-        )
-        .build()
-
-    private val retrofitService: ServiceApiSiswa by lazy {
-        retrofit.create(ServiceApiSiswa::class.java)
-    }
-
-    override val repositoryDataSiswa: RepositoryDataSiswa by lazy {
-        JaringanRepositoryDataSiswa(retrofitService)
-    }
-}
 
 interface RepositoryDataSiswa {
     suspend fun getDataSiswa(): List<DataSiswa>
     suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void>
+    suspend fun updateDataSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
+    suspend fun deleteDataSiswa(id: Int): Response<Void>
+    suspend fun getSatuSiswa(id: Int): DataSiswa
 }
 
 class JaringanRepositoryDataSiswa(
@@ -48,4 +20,13 @@ class JaringanRepositoryDataSiswa(
 
     override suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void> =
         serviceApiSiswa.postSiswa(dataSiswa)
+
+    override suspend fun updateDataSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
+        serviceApiSiswa.editSatuSiswa(id, dataSiswa)
+
+    override suspend fun deleteDataSiswa(id: Int): Response<Void> =
+        serviceApiSiswa.hapusSatuSiswa(id)
+
+    override suspend fun getSatuSiswa(id: Int): DataSiswa =
+        serviceApiSiswa.getSatuSiswa(id)
 }
